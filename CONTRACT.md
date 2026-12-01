@@ -6,11 +6,11 @@ as-is, or build on it with the coding agent. It must be a polished, complete, re
 
 ## Files (create only these; never touch anything else in the repo)
 ```
-works/<id>/workspace/src/main.tsx      entry; must contain `import './styles.css'`
-works/<id>/workspace/src/styles.css    all styles
-works/<id>/workspace/src/*.ts(x)       optional extra modules (data, helpers) in the same folder
+gifts/<id>/main.tsx      entry; must contain `import './styles.css'`
+gifts/<id>/styles.css    all styles
+gifts/<id>/*.ts(x)       optional extra modules (data, helpers) in the same folder
 ```
-No files outside `works/<id>/workspace/src/`, plus the work's own entry in `catalog.json`
+No files outside `gifts/<id>/`, plus the work's own entry in `catalog.json`
 (id, icon, tone, category, author, localized name/description, releases). `dist/` is generated
 by `npm run build` and committed together with the sources.
 
@@ -90,7 +90,7 @@ by `npm run build` and committed together with the sources.
 3. Done = step 1 prints clean and every feature of the task works on the emulator in both languages and both themes.
 
 ## Non-goals
-- Do not modify anything outside `works/<id>/workspace/` and your `catalog.json` entry (no
+- Do not modify anything outside `gifts/<id>/` and your `catalog.json` entry (no
   configs, scripts, package.json, other works, `craft-sdk.d.ts`). `dist/` changes come from
   `npm run build` only. Do not change other works' sources.
 - No tests, README or changelog. No placeholder content presented as real data: sample data may

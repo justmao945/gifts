@@ -12,5 +12,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["works", "craft-sdk.d.ts"]
+  "include": ["gifts", "craft-sdk.d.ts"]
 }

@@ -9,7 +9,7 @@ this repository over HTTPS.
 ```
 catalog.json               every listed work: id, icon, tone, category, author,
                            localized name/description, releases
-works/<id>/workspace/src/  the Gift's sources (see CONTRACT.md)
+gifts/<id>/  the Gift's sources (see CONTRACT.md)
 dist/catalog.json          catalog as served to the app   (generated, committed)
 dist/<id>.json             { files, js, css } install bundle (generated, committed)
 craft-sdk.d.ts             the @craft/sdk storage API available to every Gift
@@ -18,7 +18,7 @@ scripts/                   bundler; projectCore.mjs mirrors the host's compile c
 
 ## Add a Gift
 
-1. Create `works/<id>/workspace/src/` following `CONTRACT.md` (entry `main.tsx`, styles, i18n,
+1. Create `gifts/<id>/` following `CONTRACT.md` (entry `main.tsx`, styles, i18n,
    `@craft/sdk` storage only, no other packages, no network).
 2. Add the work to `catalog.json`: a unique `id` matching the directory, a lucide icon name,
    tone, category, author (you), localized `name`/`description`, and a first release.

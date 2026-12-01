@@ -4,8 +4,10 @@ import { build } from 'esbuild'
 import { projectBuildOptions, projectPlugin, splitBuildOutput } from './projectCore.mjs'
 
 /**
- * Builds every work (works/<id>/workspace) into dist/<id>.json = { files, js, css }, the bundle
- * the Craft app downloads and installs. dist/catalog.json is the catalog as the app serves it.
+ * Builds every Gift (gifts/<id>/, sources at the top level) into dist/<id>.json =
+ * { files, js, css }, the bundle the Craft app downloads and installs. Sources are bundled
+ * under their installed workspace paths: main.tsx becomes src/main.tsx, the Gift entry.
+ * dist/catalog.json is the catalog as the app serves it.
  * dist/ is committed: CI verifies a push leaves it unchanged, so a PR that edits sources must
  * include the rebuilt bundles. A work that does not compile fails the build.
  */
@@ -23,13 +25,14 @@ async function readWorkspace(directory, prefix = '') {
 }
 
 async function bundleWork(id) {
-  const work = `${ROOT}works/${id}`
+  const work = `${ROOT}gifts/${id}`
   try {
-    if (!(await stat(`${work}/workspace/${ENTRY}`)).isFile()) return
+    if (!(await stat(`${work}/main.tsx`)).isFile()) return
   } catch {
     return
   }
-  const files = await readWorkspace(`${work}/workspace`)
+  // Repo layout is flat; the bundle carries the installed Gift's workspace paths.
+  const files = await readWorkspace(work, 'src/')
   const output = await build({ ...projectBuildOptions, entryPoints: [ENTRY], plugins: [projectPlugin(files)] })
   const { js, css } = splitBuildOutput(output.outputFiles)
   await mkdir(`${ROOT}dist`, { recursive: true })
@@ -38,12 +41,12 @@ async function bundleWork(id) {
 }
 
 const catalog = JSON.parse(await readFile(`${ROOT}catalog.json`, 'utf8'))
-const entries = await readdir(`${ROOT}works`, { withFileTypes: true })
+const entries = await readdir(`${ROOT}gifts`, { withFileTypes: true })
 const bundled = (await Promise.all(entries.filter((entry) => entry.isDirectory()).map((entry) => bundleWork(entry.name))))
   .filter((id) => id !== undefined).sort()
 const listed = catalog.works.map((work) => work.id).sort()
 if (JSON.stringify(bundled) !== JSON.stringify(listed)) {
-  throw new Error(`catalog.json lists [${listed}] but works/ builds [${bundled}]`)
+  throw new Error(`catalog.json lists [${listed}] but gifts/ builds [${bundled}]`)
 }
 await writeFile(`${ROOT}dist/catalog.json`, JSON.stringify(catalog, null, 2) + '\n')
 console.log(`Works: ${bundled.join(', ') || 'none'}`)
