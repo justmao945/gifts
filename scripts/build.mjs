@@ -5,13 +5,12 @@ import { projectBuildOptions, projectPlugin, splitBuildOutput } from './projectC
 
 /**
  * Builds every Gift (gifts/<id>/, sources at the top level) into dist/<id>.json =
- * { files, js, css }, the bundle the Craft app downloads and installs. Sources are bundled
- * under their installed workspace paths: main.tsx becomes src/main.tsx, the Gift entry.
+ * { files, js, css } verification bundles. The app compiles the same flat sources on device.
  * dist/ is local verification output only (gitignored): the app clones this repository and
  * compiles on device. A work that does not compile fails the build.
  */
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
-const ENTRY = 'src/main.tsx'
+const ENTRY = 'main.tsx'
 
 async function readWorkspace(directory, prefix = '') {
   const files = {}
@@ -31,7 +30,7 @@ async function bundleWork(id) {
     return
   }
   // Repo layout is flat; the bundle carries the installed Gift's workspace paths.
-  const files = await readWorkspace(work, 'src/')
+  const files = await readWorkspace(work)
   const output = await build({ ...projectBuildOptions, entryPoints: [ENTRY], plugins: [projectPlugin(files)] })
   const { js, css } = splitBuildOutput(output.outputFiles)
   await mkdir(`${ROOT}dist`, { recursive: true })
