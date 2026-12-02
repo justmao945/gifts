@@ -7,9 +7,8 @@ import { projectBuildOptions, projectPlugin, splitBuildOutput } from './projectC
  * Builds every Gift (gifts/<id>/, sources at the top level) into dist/<id>.json =
  * { files, js, css }, the bundle the Craft app downloads and installs. Sources are bundled
  * under their installed workspace paths: main.tsx becomes src/main.tsx, the Gift entry.
- * dist/catalog.json is the catalog as the app serves it.
- * dist/ is committed: CI verifies a push leaves it unchanged, so a PR that edits sources must
- * include the rebuilt bundles. A work that does not compile fails the build.
+ * dist/ is local verification output only (gitignored): the app clones this repository and
+ * compiles on device. A work that does not compile fails the build.
  */
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const ENTRY = 'src/main.tsx'

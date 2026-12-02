@@ -15,5 +15,3 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
-      - name: Bundles in dist/ must be rebuilt and committed with their sources
-        run: git diff --exit-code -- dist

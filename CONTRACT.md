@@ -11,8 +11,8 @@ gifts/<id>/styles.css    all styles
 gifts/<id>/*.ts(x)       optional extra modules (data, helpers) in the same folder
 ```
 No files outside `gifts/<id>/`, plus the work's own entry in `catalog.json`
-(id, icon, tone, category, author, localized name/description, releases). `dist/` is generated
-by `npm run build` and committed together with the sources.
+(id, icon, tone, category, author, localized name/description, releases). A Gift's directory is
+its workspace on device too: entry `main.tsx`, flat sources, styles in `styles.css`.
 
 ## Runtime (fixed by the host — violating any rule fails the build or the app)
 - Entry ends with `createRoot(document.getElementById('root')!).render(<App />)`.
@@ -67,8 +67,7 @@ by `npm run build` and committed together with the sources.
    ```
    npm ci && npm run check
    ```
-   `check` runs `tsc`, rebuilds every bundle into `dist/`, and fails if the committed `dist/`
-   differs — commit the rebuilt bundles with your sources.
+   `check` runs `tsc` and verifies every Gift bundles cleanly.
 2. Verify on the Android emulator with the Craft app (there is NO browser preview or dev server; never use a browser):
    ```
    cd /home/just/Projects/craft
@@ -91,7 +90,7 @@ by `npm run build` and committed together with the sources.
 
 ## Non-goals
 - Do not modify anything outside `gifts/<id>/` and your `catalog.json` entry (no
-  configs, scripts, package.json, other works, `craft-sdk.d.ts`). `dist/` changes come from
-  `npm run build` only. Do not change other works' sources.
+  configs, scripts, package.json, other works, `craft-sdk.d.ts`). Do not change other works'
+  sources.
 - No tests, README or changelog. No placeholder content presented as real data: sample data may
   only be shown when the user has none (e.g. a built-in word list), never fake user records.
