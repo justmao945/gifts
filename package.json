@@ -2,12 +2,12 @@
   "name": "craft-gifts",
   "private": true,
   "version": "1.0.0",
-  "description": "Every Gift for Craft's Square: sources, catalog and prebuilt bundles the app installs over HTTPS",
+  "description": "Every Gift for Craft's Square in one repository; the app clones it and compiles works on device",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "check": "npm run typecheck "check": "npm run typecheck && npm run build && git diff --exit-code -- dist""check": "npm run typecheck && npm run build && git diff --exit-code -- dist" npm run build"
+    "check": "npm run typecheck && npm run build"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
