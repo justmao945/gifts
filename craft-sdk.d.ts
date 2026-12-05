@@ -6,4 +6,29 @@ declare module '@craft/sdk' {
     set<T>(name: string, value: T): Promise<void>
     remove(name: string): Promise<void>
   }
+
+  /** One durable scheduled task as the device stores it, with the outcome of its latest run. */
+  export interface ScheduleTask {
+    id: string
+    title: string
+    brief: string
+    kind: 'reminder' | 'agent'
+    /** When the task was first asked to run. */
+    runAt: number
+    /** When it runs next; equal to runAt for a task that has not run yet. */
+    nextRunAt: number
+    /** 0 for a one-shot task. */
+    intervalMinutes: number
+    enabled: boolean
+    status: 'scheduled' | 'completed' | 'failed'
+    createdAt: number
+    lastRunAt: number
+    lastResult: string
+    lastError: string
+  }
+
+  export const schedules: {
+    /** The user's scheduled tasks and the device clock; the first-party schedules Gift only. */
+    list(): Promise<{ now: number; tasks: ScheduleTask[] }>
+  }
 }

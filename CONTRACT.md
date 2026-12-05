@@ -24,6 +24,11 @@ its workspace on device too: entry `main.tsx`, flat sources, styles in `styles.c
   per environment (Draft and Release never share data). All persistent data MUST go through it
   (no localStorage/indexedDB).
 - No network requests, no external fonts/images/CDNs, no other npm packages. Icons = inline SVG.
+- `import { schedules } from '@craft/sdk'`: `schedules.list(): Promise<{ now: number; tasks: ScheduleTask[] }>`
+  — the user's durable scheduled tasks (reminders and timed agent runs) with the outcome of their
+  latest run, plus the device clock. The host injects this read-only data for the first-party
+  `schedules` Gift only; any other Gift's call rejects with `Schedules are not available for this Gift`.
+  Nothing a Gift does can create, change or cancel a task.
 - React 19 + TypeScript. `tsc` enforces `noUnusedLocals` and `noUnusedParameters`.
 - Host page: `<div id="root"></div>`, base CSS `html,body{margin:0;min-height:100%}` and
   `#root{min-height:100vh}`. The page is drawn edge-to-edge under transparent system bars on
